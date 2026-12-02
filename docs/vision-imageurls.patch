@@ -1,0 +1,39 @@
+diff --git a/lib/chat.mjs b/lib/chat.mjs
+index 0860194..80d1e96 100644
+--- a/lib/chat.mjs
++++ b/lib/chat.mjs
+@@ -32,6 +32,25 @@ export function buildRequest(request) {
+   for (const key of ['temperature', 'top_p', 'stop', 'seed', 'response_format', 'tool_choice', 'parallel_tool_calls']) if (request[key] !== undefined) parameters[key] = request[key]
+   const lastUser = messages.findLast(message => message.role === 'user')
+   const text = typeof lastUser?.content === 'string' ? lastUser.content : Array.isArray(lastUser?.content) ? lastUser.content.filter(part => part.type === 'text').map(part => part.text).join('\n') : ''
++  // 2026-12-03 补识图：收集最后一条 user 消息里的图片（OpenAI 标准格式）。
++  // 上游要两个条件才「看到」图：① chat_context.imageUrls 非空 ② messages[].content 保留含 image_url 的数组。
++  // 只取最后一条 user 的图——imageUrls 描述「当前这轮要处理的图」，历史图会让模型重复分析旧图。
++  const imageUrls = Array.isArray(lastUser?.content)
++    ? lastUser.content
++        .filter(part => part && typeof part === 'object' && (part.type === 'image_url' || part.type === 'image'))
++        .map(part => {
++          if (part.type === 'image_url') {
++            const u = typeof part.image_url === 'string' ? part.image_url : (part.image_url?.url ?? null)
++            return typeof u === 'string' && u !== '' ? u : null
++          }
++          if (typeof part.data === 'string' && part.data !== '') {
++            const mime = typeof part.mimeType === 'string' && part.mimeType !== '' ? part.mimeType : 'image/png'
++            return `data:${mime};base64,${part.data}`
++          }
++          return typeof part.url === 'string' && part.url !== '' ? part.url : null
++        })
++        .filter(u => u !== null)
++    : []
+   const system = messages.filter(message => message.role === 'system' && typeof message.content === 'string').map(message => message.content).join('\n\n')
+   const model = request.model
+   const reasoning = request.reasoning_effort !== undefined && !['none', 'off'].includes(request.reasoning_effort)
+@@ -39,7 +58,7 @@ export function buildRequest(request) {
+   return {
+     request_id: requestId, request_set_id: requestId, chat_record_id: requestId,
+     session_id: randomUUID(), stream: true, chat_task: 'FREE_INPUT',
+-    chat_context: { text, features: [], extra: { context: [], modelConfig: { key: model, is_reasoning: reasoning }, originalContent: text }, chatPrompt: '', imageUrls: null },
++    chat_context: { text, features: [], extra: { context: [], modelConfig: { key: model, is_reasoning: reasoning }, originalContent: text }, chatPrompt: '', imageUrls: imageUrls.length ? imageUrls : null },
+     is_reply: true, is_retry: false, source: 1, version: '3', agent_id: 'agent_common', task_id: 'common',
+     session_type: 'qoder_work', aliyun_user_type: '',
+     model_config: { key: model, display_name: model, model: '', format: 'openai', is_vl: true, is_reasoning: reasoning, api_key: '', url: '', source: 'system', max_input_tokens: 131072 },

@@ -1,10 +1,22 @@
-# QwenWork2API
+# QwenWork2API · Vision
 
 把**千问办公**（QwenWork）的办公积分变成标准的 **OpenAI 兼容 API**，自带实时控制台。
 零第三方依赖，一个 `node server.mjs` 就能跑。
 
 > Turn QwenWork office credits into an OpenAI-compatible API with a built-in console.
 > Zero dependencies — just `node server.mjs`.
+
+> ### 🆚 本 fork 与原项目的唯一区别：图像识别（Vision）
+>
+> 本仓库是 [`jianhx189/qwenwork2api`](https://github.com/jianhx189/qwenwork2api) 的 fork（MIT），
+> 补上了原项目缺失的**图片透传**——`lib/chat.mjs` +20 行，让 `image_url` 真正送到上游。
+> 千问办公的模型全部支持视觉（`is_vl: true`），只是原网关没实现透传。
+>
+> - 详解（原理 / 两个必要条件 / 三种图片来源 / 实测）：**[`VISION.md`](./VISION.md)**
+> - 补丁文件：[`docs/vision-imageurls.patch`](./docs/vision-imageurls.patch)（可直接 `git apply`）
+> - 实测：`qwen4-max` 识图 4.4s 准确读出截图细节；已接生产线路
+>
+> 其余功能、部署、控制台与原项目完全一致，见下方原文档。
 
 ---
 
