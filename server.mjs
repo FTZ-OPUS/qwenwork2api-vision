@@ -47,6 +47,7 @@ const PUBLIC_MODELS = {
   'glm-5.3-flash': 'glm-5.3-flash',
   'kimi-k3.1-pro': 'kimi-k3.1-pro',
   'minimax-m3.1-flash': 'minimax-m3.1-flash',
+  'minimax-m4': 'minimax-m4',
   'step-5-preview': 'step-5-preview',
   'qwen4-max': 'qwen4-max',              // 上游没有 qwen4-max-preview 这个键，落到 qwen4-max
   'qwen4-max-preview': 'qwen4-max',
