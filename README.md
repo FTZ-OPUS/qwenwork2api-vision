@@ -1,4 +1,4 @@
-# QwenWork2API · Vision
+# QwenWork2API · Vision（已支持 GLM-5.4 图像识别）
 
 把**千问办公**（QwenWork）的办公积分变成标准的 **OpenAI 兼容 API**，自带实时控制台。
 零第三方依赖，一个 `node server.mjs` 就能跑。
@@ -6,7 +6,7 @@
 > Turn QwenWork office credits into an OpenAI-compatible API with a built-in console.
 > Zero dependencies — just `node server.mjs`.
 
-> ### 🆚 本 fork 与原项目的唯一区别：图像识别（Vision）
+> ### 🆚 本 fork 增强：图像识别（Vision）+ 支持最新 GLM-5.4
 >
 > 本仓库是 [`jianhx189/qwenwork2api`](https://github.com/jianhx189/qwenwork2api) 的 fork（MIT），
 > 补上了原项目缺失的**图片透传**——`lib/chat.mjs` +20 行，让 `image_url` 真正送到上游。
@@ -14,7 +14,8 @@
 >
 > - 详解（原理 / 两个必要条件 / 三种图片来源 / 实测）：**[`VISION.md`](./VISION.md)**
 > - 补丁文件：[`docs/vision-imageurls.patch`](./docs/vision-imageurls.patch)（可直接 `git apply`）
-> - 实测：`qwen4-max` 识图 4.4s 准确读出截图细节；已接生产线路
+> - **新增支持 `glm-5.4`**：已同步千问办公网页端最新 `glm-5.4` 模型，实测文本对话与 `image_url` 图像识别均正常可用
+> - 实测：`qwen4-max`、`glm-5.4`、`glm-5.3` 识图均准确稳定；已接生产线路
 >
 > 其余功能、部署、控制台与原项目完全一致，见下方原文档。
 
@@ -49,6 +50,7 @@
 | `qwen3.8-max-preview` | `qwen3.8-max-preview` | Qwen3.8-Max（预览） |
 | `qwen3.6-plus` | `q35model_preview` | Qwen3.6-Plus-DogFooding |
 | `deepseek-v4-pro` | `dmodel_latest` | DeepSeek V4 Pro |
+| `glm-5.4` | `glm-5.4` | GLM-5.4（支持文本与图像识别） |
 | `glm-5.3` | `gmodel_latest` | GLM-5.3 |
 | `qwen3.8max` / `qwen3.8` | `qwork-advanced` | —（兼容旧调用） |
 

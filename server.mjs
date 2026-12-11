@@ -42,6 +42,7 @@ const PUBLIC_MODELS = {
   'deepseek-flash': 'deepseek-flash',    // 别名
   'deepseek-v4-pro': 'deepseek-v4-pro',
   'glm-5.3': 'glm-5.3',
+  'glm-5.4': 'glm-5.4',
   // 2026-11-18 客户端选择器新增第三方档位（客户端 2.1.0 的「指定模型」列表）
   'glm-5.3-flash': 'glm-5.3-flash',
   'kimi-k3.1-pro': 'kimi-k3.1-pro',
